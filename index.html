@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apu Textiles | Moda Ancestral Peruana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --color-primary: #8D4004; /* Terracota */
+            --color-dark: #1a1a1a;
+            --color-light: #f4f1ea; /* Blanco hueso/Alpaca */
+            --color-accent: #D4AF37; /* Dorado */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+
+        /* --- PATRÓN ANDINO (Aguayo CSS) --- */
+        .aguayo-strip {
+            height: 8px;
+            width: 100%;
+            background: linear-gradient(90deg, 
+                #be202e 0%, #be202e 10%, 
+                #f15a24 10%, #f15a24 20%, 
+                #009245 20%, #009245 30%, 
+                #29abe2 30%, #29abe2 40%, 
+                #662d91 40%, #662d91 50%,
+                #be202e 50%, #be202e 60%, 
+                #f15a24 60%, #f15a24 70%, 
+                #009245 70%, #009245 80%, 
+                #29abe2 80%, #29abe2 90%, 
+                #662d91 90%, #662d91 100%
+            );
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--color-dark);
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://media.gettyimages.com/id/2211066399/es/foto/mujer-fotografiando-con-smartphone-en-el-mercado-de-pisac-en-per%C3%BA.jpg?s=1024x1024&w=gi&k=20&c=PrtDXihcMufFHngQDAE4XV6G9nix5mlbiLCO9Taac_s=');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 2px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: background 0.3s, transform 0.3s;
+            border: 1px solid var(--color-primary);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+            transform: translateY(-3px);
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        .section-padding {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--color-accent);
+            margin: 10px auto 0;
+        }
+
+        /* --- COLECCIÓN (GRID) --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 350px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* --- HISTORIA (FLEX) --- */
+        .story-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            background-color: #fff;
+            padding: 3rem;
+            border-radius: 4px;
+        }
+
+        .story-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .story-img {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .story-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 2rem;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .socials {
+            margin: 1.5rem 0;
+        }
+
+        .socials a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                height: 92vh;
+                top: 8vh;
+                background-color: white;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 50%;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                padding-top: 2rem;
+                box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+            }
+
+            .nav-links li {
+                opacity: 0;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .nav-active {
+            transform: translateX(0%);
+        }
+
+        @keyframes navLinkFade {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0px); }
+        }
+
+        .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+        .toggle .line2 { opacity: 0; }
+        .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+
+        /* --- NUEVAS CLASES --- */
+        .slider {
+            position: relative;
+            margin: 20px;
+        }
+
+        .view-more {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        /* --- CATALOGO --- */
+        #catalogo {
+            background-color: #fff;
+            padding: 2rem;
+            align-items: center;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 2rem 0; 
+        }
+
+        #catalogo input,
+        #catalogo select {
+            padding: 0.8rem;
+            margin-right: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        #catalogo button {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        #catalogo button:hover {
+            background-color: #007BFF;
+        }
+
+        #items {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            #items {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #items {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .item-card {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-img {
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .item-img {
+                height: 160px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .item-img {
+                height: 180px;
+            }
+        }
+
+        .item-info {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .item-info h3 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="aguayo-strip"></div>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">APU TEXTILES</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#coleccion">Colección</a></li>
+                <li><a href="#historia">Catalogo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>El Abrazo de los Andes</h1>
+            <p>Fibra de alpaca 100% natural. Hecho a mano por artesanos de Cusco.</p>
+            <a href="#historia" class="btn">Ver Catalogo</a>
+        </div>
+    </section>
+
+    <section id="coleccion" class="section-padding" style="background-color: #f9f9f9;">
+        <h2 class="section-title">Herencia Milenaria</h2>
+        <div class="story-container">
+            <div class="story-img">
+                <img src="https://static.vecteezy.com/system/resources/previews/026/382/023/non_2x/dresses-formal-clothes-rack-generate-ai-photo.jpg" alt="Herencia Milenaria">
+            </div>
+            <div class="story-text">
+                <h3>Más que ropa, vestimos cultura</h3>
+                <br>
+                <p>En el corazón de la Sierra peruana, las técnicas de tejido se han transmitido de generación en generación. En <strong>Apu Textiles</strong>, trabajamos directamente con comunidades de tejedores locales, asegurando un precio justo y preservando la sabiduría de nuestros ancestros.</p>
+                <br>
+                <p>Cada hilo cuenta una historia, cada color representa nuestra tierra, y cada prenda lleva el alma de los Andes.</p>
+                <br>
+                <a href="#historia" class="btn" style="display: inline-block; margin-top: 1rem;">Ver Catálogo</a>
+            </div>
+        </div>
+    </section>
+
+    <div style="height: 80px; background: linear-gradient(to bottom, rgba(141, 64, 4, 0.05), transparent);"></div>
+
+    <section id="historia" class="section-padding" style="background-color: #fafafa;">
+        <h2 class="section-title">Catálogo</h2>
+        <div id="catalogo" style="text-align: center; margin: 0 auto 2rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 1rem;">
+                <input type="text" id="search" placeholder="Buscar..." style="flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;">
+                <select id="category" style="padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; min-width: 150px; font-size: 1rem;">
+                    <option value="">Categorías</option>
+                    <option value="categoria1">Categoría 1</option>
+                    <option value="categoria2">Categoría 2</option>
+                </select>
+                <button id="filter" style="padding: 8px 20px; background-color: var(--color-primary); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 700; font-size: 1rem;">Filtrar</button>
+            </div>
+            <div id="items"
+                <!-- Aquí se mostrarán los elementos del catálogo -->
+                <div class="item-card">
+                    <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1605648916361-9bc12ad6a569?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="item-info">
+                        <h3>Poncho Imperial</h3>
+                        <p class="price">S/. 250.00</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Lana de baby alpaca con tinte natural.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="item-info">
+                        <h3>Chullo Tradicional</h3>
+                        <p class="price">S/. 85.00</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Diseño geométrico tejido a mano.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1620799140408-ed5341cd2431?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="item-info">
+                        <h3>Manta Andina</h3>
+                        <p class="price">S/. 180.00</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Perfecta para el hogar o abrigo.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1599122333358-d4c75b69a7d8?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="item-info">
+                        <h3>Chaleco Étnico</h3>
+                        <p class="price">S/. 195.00</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Tejido con motivos ancestrales.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1609890722919-7cf25dd1b118?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="item-info">
+                        <h3>Bufanda Wari</h3>
+                        <p class="price">S/. 75.00</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Colores vibrantes y naturales.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1533103913223-83cc4b48f8f1?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="item-info">
+                        <h3>Sweater Alpaca</h3>
+                        <p class="price">S/. 220.00</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">100% alpaca pura, ultra suave.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1564068132235-f00e4b649571?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="item-info">
+                        <h3>Bolso Tejido</h3>
+                        <p class="price">S/. 120.00</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Diseño tradicional con correa ajustable.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1516762689617-e21cc028cb29?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="item-info">
+                        <h3>Gorro de Lana</h3>
+                        <p class="price">S/. 65.00</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Abrigado y cómodo para el invierno.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1517849845537-1d51a20414de?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="item-info">
+                        <h3>Guantes Andinos</h3>
+                        <p class="price">S/. 55.00</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Tejidos con tintes vegetales.</p>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-img" style="background-image: url('https://images.unsplash.com/photo-1574032123244-f0bb8b1b7f8f?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="item-info">
+                        <h3>Tapiz Decorativo</h3>
+                        <p class="price">S/. 340.00</p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Pieza de arte textil para tu hogar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="height: 80px; background: linear-gradient(to bottom, rgba(141, 64, 4, 0.05), transparent);"></div>
+
+    
+
+    <section id="nos-ubicamos" class="section-padding" style="background-color: #ffffff;">
+        <h2 class="section-title">Nos Ubicamos</h2>
+        <div style="display: flex; justify-content: center; margin: 2rem auto;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31214.71252049002!2d-77.03280161062011!3d-12.054591758695647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c5e35928769f%3A0xfd98bd784f409747!2sPlazaVea!5e0!3m2!1ses!2spe!4v1768684801941!5m2!1ses!2spe" width="1600" height="450" style="border:0; border-radius: 4px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <span class="footer-logo">APU TEXTILES</span>
+        <p>Cusco, Perú</p>
+        <div class="socials">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">WhatsApp</a>
+        </div>
+        <p style="font-size: 0.8rem; opacity: 0.7;">&copy; 2024 Apu Textiles. Todos los derechos reservados.</p>
+        <div class="aguayo-strip" style="margin-top: 2rem; height: 4px;"></div>
+    </footer>
+
+    <script>
+        const navSlide = () => {
+            const burger = document.querySelector('.burger');
+            const nav = document.querySelector('.nav-links');
+            const navLinks = document.querySelectorAll('.nav-links li');
+
+            burger.addEventListener('click', () => {
+                // Toggle Nav
+                nav.classList.toggle('nav-active');
+
+                // Animate Links
+                navLinks.forEach((link, index) => {
+                    if (link.style.animation) {
+                        link.style.animation = '';
+                    } else {
+                        link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                    }
+                });
+
+                // Burger Animation
+                burger.classList.toggle('toggle');
+            });
+        }
+
+        navSlide();
+
+        // Smooth scroll para navegadores antiguos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Código para el catálogo con buscador y filtros
+        const filterCatalog = () => {
+            const searchInput = document.getElementById('search');
+            const categorySelect = document.getElementById('category');
+            const itemsContainer = document.getElementById('items');
+
+            const allItems = [...document.querySelectorAll('.item-card')];
+
+            const filterItems = () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                const selectedCategory = categorySelect.value;
+
+                allItems.forEach(item => {
+                    const itemName = item.querySelector('h3').innerText.toLowerCase();
+                    const itemCategory = item.getAttribute('data-category');
+
+                    const matchesSearch = itemName.includes(searchTerm);
+                    const matchesCategory = selectedCategory === '' || itemCategory === selectedCategory;
+
+                    if (matchesSearch && matchesCategory) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+
+            searchInput.addEventListener('input', filterItems);
+            categorySelect.addEventListener('change', filterItems);
+        }
+
+        filterCatalog();
+    </script>
+</body>
+</html>
